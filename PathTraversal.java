@@ -85,7 +85,13 @@ public class ProfileUploadRetrieval extends AssignmentEndpoint {
 //            var id = request.getParameter("id");
             // comment
             // comment 2
-            (new File(request.getParameter("id"))).exists();
+            File basePath = new File("./"); // Replace with the actual base path
+            File fileToCheck = new File(request.getParameter("id"));
+            String normalizedPath = fileToCheck.getCanonicalPath();
+            if (!normalizedPath.startsWith(basePath.getCanonicalPath())) {
+                throw new SecurityException("Invalid file path");
+            }
+            fileToCheck.exists();
 
 //            if (catPicture.getName().toLowerCase().contains("path-traversal-secret.jpg")) {
 //                return ResponseEntity.ok()
